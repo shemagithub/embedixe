@@ -87,46 +87,44 @@ export const Contact = () => {
   const { state } = useNavigation();
   const sending = state === 'submitting';
 
+  const success = Boolean(actionData?.success);
+
   return (
-    <Section className={styles.contact}>
-      <div className={styles.wrapper}>
-        <aside className={styles.info}>
-          <Text size="l" as="p">
-            <Link href={`mailto:${siteConfig.email}`}>{siteConfig.email}</Link>
-          </Text>
-          {siteConfig.phone && (
-            <Text size="l" as="p">
-              <Link href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`}>{siteConfig.phone}</Link>
-            </Text>
-          )}
-          <Text size="s" as="p">
-            {siteConfig.location}
-          </Text>
-          {whatsappUrl && (
-            <Button secondary className={styles.whatsapp} href={whatsappUrl} icon="send">
-              WhatsApp
-            </Button>
-          )}
-          <div className={styles.social}>
-            {socialLinks.map(({ label, url }) => (
-              <Link key={label} href={url}>
-                {label}
-              </Link>
-            ))}
-          </div>
-          <Text size="s" as="p" className={styles.quoteLink}>
-            Need a detailed estimate?{' '}
-            <Link href="/quote">Request a quote</Link>
-          </Text>
-        </aside>
-        <Transition unmount in={!actionData?.success} timeout={1600}>
-          {({ status, nodeRef }) => (
-            <Form
-              unstable_viewTransition
-              className={styles.form}
-              method="post"
-              ref={nodeRef}
-            >
+    <Section className={styles.contact} data-success={success || undefined}>
+      <Transition unmount in={!success} timeout={msToNum(tokens.base.durationL)}>
+        {({ status, nodeRef }) => (
+          <div className={styles.wrapper} ref={nodeRef} data-status={status}>
+            <aside className={styles.info}>
+              <Text size="l" as="p">
+                <Link href={`mailto:${siteConfig.email}`}>{siteConfig.email}</Link>
+              </Text>
+              {siteConfig.phone && (
+                <Text size="l" as="p">
+                  <Link href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`}>
+                    {siteConfig.phone}
+                  </Link>
+                </Text>
+              )}
+              <Text size="s" as="p">
+                {siteConfig.location}
+              </Text>
+              {whatsappUrl && (
+                <Button secondary className={styles.whatsapp} href={whatsappUrl} icon="send">
+                  WhatsApp
+                </Button>
+              )}
+              <div className={styles.social}>
+                {socialLinks.map(({ label, url }) => (
+                  <Link key={label} href={url}>
+                    {label}
+                  </Link>
+                ))}
+              </div>
+              <Text size="s" as="p" className={styles.quoteLink}>
+                Need a detailed estimate? <Link href="/quote">Request a quote</Link>
+              </Text>
+            </aside>
+            <Form unstable_viewTransition className={styles.form} method="post">
               <Heading
                 className={styles.title}
                 data-status={status}
@@ -136,98 +134,90 @@ export const Contact = () => {
               >
                 <DecoderText text="Contact us" start={status !== 'exited'} delay={300} />
               </Heading>
-            <Divider
-              className={styles.divider}
-              data-status={status}
-              style={getDelay(tokens.base.durationXS, initDelay, 0.4)}
-            />
-            {/* Hidden honeypot field to identify bots */}
-            <Input
-              className={styles.botkiller}
-              label="Name"
-              name="name"
-              maxLength={MAX_EMAIL_LENGTH}
-              tabIndex={-1}
-              autoComplete="off"
-            />
-            <Input
-              required
-              className={styles.input}
-              data-status={status}
-              style={getDelay(tokens.base.durationXS, initDelay)}
-              autoComplete="email"
-              label="Your email"
-              type="email"
-              name="email"
-              maxLength={MAX_EMAIL_LENGTH}
-              {...email}
-            />
-            <Input
-              required
-              multiline
-              className={styles.input}
-              data-status={status}
-              style={getDelay(tokens.base.durationS, initDelay)}
-              autoComplete="off"
-              label="Message"
-              name="message"
-              maxLength={MAX_MESSAGE_LENGTH}
-              {...message}
-            />
-            <Transition
-              unmount
-              in={!sending && actionData?.errors}
-              timeout={msToNum(tokens.base.durationM)}
-            >
-              {({ status: errorStatus, nodeRef }) => (
-                <div
-                  className={styles.formError}
-                  ref={nodeRef}
-                  data-status={errorStatus}
-                  style={cssProps({
-                    height: errorStatus ? errorRef.current?.offsetHeight : 0,
-                  })}
-                >
-                  <div className={styles.formErrorContent} ref={errorRef}>
-                    <div className={styles.formErrorMessage}>
-                      <Icon className={styles.formErrorIcon} icon="error" />
-                      {[
-                        actionData?.errors?.email,
-                        actionData?.errors?.message,
-                      ]
-                        .filter(Boolean)
-                        .join(' · ')}
+              <Divider
+                className={styles.divider}
+                data-status={status}
+                style={getDelay(tokens.base.durationXS, initDelay, 0.4)}
+              />
+              {/* Hidden honeypot field to identify bots */}
+              <Input
+                className={styles.botkiller}
+                label="Name"
+                name="name"
+                maxLength={MAX_EMAIL_LENGTH}
+                tabIndex={-1}
+                autoComplete="off"
+              />
+              <Input
+                required
+                className={styles.input}
+                data-status={status}
+                style={getDelay(tokens.base.durationXS, initDelay)}
+                autoComplete="email"
+                label="Your email"
+                type="email"
+                name="email"
+                maxLength={MAX_EMAIL_LENGTH}
+                {...email}
+              />
+              <Input
+                required
+                multiline
+                className={styles.input}
+                data-status={status}
+                style={getDelay(tokens.base.durationS, initDelay)}
+                autoComplete="off"
+                label="Message"
+                name="message"
+                maxLength={MAX_MESSAGE_LENGTH}
+                {...message}
+              />
+              <Transition
+                unmount
+                in={!sending && actionData?.errors}
+                timeout={msToNum(tokens.base.durationM)}
+              >
+                {({ status: errorStatus, nodeRef: errorNodeRef }) => (
+                  <div
+                    className={styles.formError}
+                    ref={errorNodeRef}
+                    data-status={errorStatus}
+                    style={cssProps({
+                      height: errorStatus ? errorRef.current?.offsetHeight : 0,
+                    })}
+                  >
+                    <div className={styles.formErrorContent} ref={errorRef}>
+                      <div className={styles.formErrorMessage}>
+                        <Icon className={styles.formErrorIcon} icon="error" />
+                        {[actionData?.errors?.email, actionData?.errors?.message]
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </div>
                     </div>
                   </div>
-                </div>
-              )}
-            </Transition>
-            <Button
-              className={styles.button}
-              data-status={status}
-              data-sending={sending}
-              style={getDelay(tokens.base.durationM, initDelay)}
-              disabled={sending}
-              loading={sending}
-              loadingText="Sending..."
-              icon="send"
-              type="submit"
-            >
-              Send message
-            </Button>
-          </Form>
+                )}
+              </Transition>
+              <Button
+                className={styles.button}
+                data-status={status}
+                data-sending={sending}
+                style={getDelay(tokens.base.durationM, initDelay)}
+                disabled={sending}
+                loading={sending}
+                loadingText="Sending..."
+                icon="send"
+                type="submit"
+              >
+                Send message
+              </Button>
+            </Form>
+          </div>
         )}
       </Transition>
-      </div>
-      <Transition unmount in={actionData?.success}>
+      <Transition unmount in={success} timeout={msToNum(tokens.base.durationL)}>
         {({ status, nodeRef }) => (
-          <div className={styles.complete} aria-live="polite" ref={nodeRef}>
-            <Heading
-              level={3}
-              as="h3"
-              className={styles.completeTitle}
-              data-status={status}
-            >
+          <div className={styles.complete} aria-live="polite" ref={nodeRef} data-status={status}>
+            <Heading level={3} as="h3" className={styles.completeTitle} data-status={status}>
               Message Sent
             </Heading>
             <Text
@@ -239,6 +229,18 @@ export const Contact = () => {
             >
               We will get back to you within 48 hours.
             </Text>
+            <div className={styles.completeMeta} data-status={status}>
+              <Text size="s" as="p">
+                <Link href={`mailto:${siteConfig.email}`}>{siteConfig.email}</Link>
+              </Text>
+              {siteConfig.phone && (
+                <Text size="s" as="p">
+                  <Link href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`}>
+                    {siteConfig.phone}
+                  </Link>
+                </Text>
+              )}
+            </div>
             <Button
               secondary
               iconHoverShift
