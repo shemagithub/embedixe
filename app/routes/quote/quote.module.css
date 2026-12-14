@@ -126,13 +126,12 @@
   transition-delay: var(--delay);
   opacity: 0;
   width: 100%;
+  min-width: 0;
 
   @media (--mediaReduceMotion) {
     opacity: 1;
     transform: none;
   }
-  width: 100%;
-  min-width: 0;
 
   @media (--mediaUseMotion) {
     transition-property: transform, opacity;
