@@ -14,7 +14,7 @@ Technology company site and CMS — web development, mobile apps, SEO, hosting, 
 ## Contact
 
 - Email: embedixe@korasmart.com
-- Phone / WhatsApp: +2507889888268
+- Phone / WhatsApp: +250788988268
 - Instagram: [embedixe](https://www.instagram.com/embedixe)
 
 ## Quick start
