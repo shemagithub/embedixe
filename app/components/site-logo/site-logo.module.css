@@ -28,23 +28,23 @@
 
   @media (--mediaMobile), (--mediaMobileLandscape) {
     .wrapper {
-      min-height: 36px;
+      min-height: 28px;
     }
 
     .logo {
-      height: 36px;
-      max-width: 32px;
+      height: 28px;
+      max-width: 28px;
     }
   }
 
   @media (--mediaMobileS) {
     .wrapper {
-      min-height: 30px;
+      min-height: 24px;
     }
 
     .logo {
-      height: 30px;
-      max-width: 26px;
+      height: 24px;
+      max-width: 24px;
     }
   }
 }

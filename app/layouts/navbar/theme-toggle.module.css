@@ -16,9 +16,12 @@
     top: auto;
     right: auto;
     transform: none;
+    color: var(--textBody);
 
     @media (--mediaTablet), (--mediaMobileLandscape) {
-      display: flex;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
   }
 

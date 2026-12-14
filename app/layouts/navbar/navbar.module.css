@@ -52,29 +52,111 @@
     }
 
     @media (--mediaTablet), (--mediaMobileLandscape) {
+      --mobileBarInset: max(10px, env(safe-area-inset-top, 0px));
+      --mobileBarSide: max(12px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+
+      top: var(--mobileBarInset);
+      left: var(--mobileBarSide);
+      right: var(--mobileBarSide);
       bottom: auto;
       flex-direction: row;
       align-items: center;
-      justify-content: flex-start;
-      width: calc(100% - (var(--spaceOuter) * 2));
+      justify-content: space-between;
+      width: auto;
       max-width: none;
-      right: var(--spaceOuter);
-      height: auto;
+      height: 60px;
+      padding: 0 10px 0 8px;
+      gap: 8px;
       pointer-events: none;
+      isolation: isolate;
 
       &::before {
-        inset: calc(var(--spaceOuter) * -1) calc(var(--spaceOuter) * -1) auto;
-        height: calc(var(--spaceOuter) * 2 + 3.25rem);
-        border-radius: 0;
-        border-bottom: 1px solid color-mix(in lab, var(--text) 0%, transparent);
+        inset: 0;
+        height: 100%;
+        border-radius: 18px;
+        border: 1px solid color-mix(in lab, var(--accent) 22%, transparent);
+        background:
+          linear-gradient(
+            135deg,
+            color-mix(in lab, var(--accent) 14%, transparent) 0%,
+            color-mix(in lab, var(--background) 78%, transparent) 42%,
+            color-mix(in lab, var(--background) 88%, transparent) 100%
+          );
+        -webkit-backdrop-filter: blur(20px) saturate(160%);
+        backdrop-filter: blur(20px) saturate(160%);
+        opacity: 1;
+        box-shadow:
+          0 10px 28px color-mix(in lab, var(--black) 22%, transparent),
+          inset 0 1px 0 color-mix(in lab, #fff 10%, transparent);
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 0;
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          color-mix(in lab, var(--accent) 70%, transparent),
+          transparent
+        );
+        opacity: 0.85;
+        pointer-events: none;
+        z-index: 0;
       }
 
       &[data-scrolled='true']::before {
-        background: color-mix(in lab, var(--background) 72%, transparent);
-        border-bottom-color: color-mix(in lab, var(--text) 10%, transparent);
-        box-shadow: 0 8px 24px color-mix(in lab, var(--black) 14%, transparent);
+        background:
+          linear-gradient(
+            135deg,
+            color-mix(in lab, var(--accent) 18%, transparent) 0%,
+            color-mix(in lab, var(--background) 86%, transparent) 48%,
+            color-mix(in lab, var(--background) 92%, transparent) 100%
+          );
+        border-color: color-mix(in lab, var(--accent) 34%, transparent);
+        box-shadow:
+          0 14px 36px color-mix(in lab, var(--black) 28%, transparent),
+          0 0 0 1px color-mix(in lab, var(--accent) 10%, transparent),
+          inset 0 1px 0 color-mix(in lab, #fff 12%, transparent);
+      }
+
+      @media (--mediaUseMotion) {
+        animation: mobileBarIn 520ms var(--bezierFastoutSlowin) both;
       }
     }
+
+    @media (--mediaMobileS) {
+      height: 56px;
+      padding: 0 8px 0 6px;
+    }
+  }
+
+  @keyframes mobileBarIn {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -12px, 0);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .logoMark {
+    display: contents;
+  }
+
+  .brandText {
+    display: contents;
+  }
+
+  .brandTag {
+    display: none;
   }
 
   .brandName {
@@ -93,26 +175,81 @@
 
     @media (--mediaTablet), (--mediaMobileLandscape) {
       display: block;
+      font-size: calc((17 / 16) * 1rem);
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 18px color-mix(in lab, var(--accent) 28%, transparent);
     }
 
     @media (--mediaMobileS) {
-      font-size: calc((12 / 16) * 1rem);
-      max-width: 9.5rem;
+      font-size: calc((14 / 16) * 1rem);
+      max-width: 7.5rem;
     }
   }
 
   .mobileHeaderActions {
     display: none;
     align-items: center;
-    gap: var(--spaceXS);
-    position: fixed;
-    top: calc(var(--spaceOuter) - var(--spaceXS));
-    right: calc(var(--spaceOuter) - var(--spaceXS));
+    gap: 8px;
+    position: relative;
+    top: auto;
+    right: auto;
     z-index: calc(var(--zIndex4) + 2);
     pointer-events: auto;
+    margin-left: auto;
+    flex-shrink: 0;
 
     @media (--mediaTablet), (--mediaMobileLandscape) {
       display: flex;
+    }
+  }
+
+  .mobileCta {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: var(--fontWeightMedium);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--background);
+    background: linear-gradient(
+      135deg,
+      color-mix(in lab, var(--accent) 92%, #fff),
+      var(--accent)
+    );
+    box-shadow:
+      0 6px 16px color-mix(in lab, var(--accent) 28%, transparent),
+      inset 0 1px 0 color-mix(in lab, #fff 28%, transparent);
+    touch-action: manipulation;
+    transition:
+      transform var(--durationS) ease,
+      box-shadow var(--durationS) ease;
+
+    @media (--mediaTablet), (--mediaMobileLandscape) {
+      display: inline-flex;
+    }
+
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-1px);
+      box-shadow:
+        0 10px 20px color-mix(in lab, var(--accent) 34%, transparent),
+        inset 0 1px 0 color-mix(in lab, #fff 34%, transparent);
+      outline: none;
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    @media (--mediaMobileS) {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 11px;
     }
   }
 
@@ -123,6 +260,17 @@
     transform: none !important;
     flex: 0 0 auto;
     pointer-events: auto;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 50% !important;
+    background: color-mix(in lab, var(--background) 55%, transparent) !important;
+    border: 1px solid color-mix(in lab, var(--text) 14%, transparent) !important;
+    box-shadow: inset 0 1px 0 color-mix(in lab, #fff 8%, transparent);
+
+    @media (--mediaMobileS) {
+      width: 36px !important;
+      height: 36px !important;
+    }
   }
 
   .logo {
@@ -132,17 +280,76 @@
     z-index: var(--zIndex2);
     pointer-events: auto;
     min-width: 0;
+    text-decoration: none;
 
     @media (--mediaTablet), (--mediaMobileLandscape) {
       flex-direction: row;
       align-items: center;
-      gap: var(--spaceXS);
-      padding: var(--spaceXS) 0;
-      max-width: calc(100% - 3.5rem);
+      gap: 10px;
+      padding: 0;
+      max-width: calc(100% - 7.5rem);
     }
 
     @media (--mediaMobileS) {
-      max-width: calc(100% - 3.25rem);
+      gap: 8px;
+      max-width: calc(100% - 6.75rem);
+    }
+  }
+
+  @media (--mediaTablet), (--mediaMobileLandscape) {
+    .logoMark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background:
+        radial-gradient(
+          circle at 30% 25%,
+          color-mix(in lab, var(--accent) 28%, transparent),
+          color-mix(in lab, var(--background) 70%, transparent) 70%
+        );
+      border: 1px solid color-mix(in lab, var(--accent) 35%, transparent);
+      box-shadow:
+        0 6px 14px color-mix(in lab, var(--black) 18%, transparent),
+        inset 0 1px 0 color-mix(in lab, #fff 12%, transparent);
+    }
+
+    .brandText {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .brandTag {
+      display: block;
+      font-size: 10px;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: color-mix(in lab, var(--text) 58%, transparent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+  }
+
+  @media (--mediaMobileS) {
+    .logoMark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+    }
+
+    .brandTag {
+      font-size: 9px;
+      letter-spacing: 0.04em;
     }
   }
 

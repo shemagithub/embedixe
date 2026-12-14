@@ -150,14 +150,28 @@ export const Navbar = ({ siteConfig = config }) => {
           aria-label={`${siteConfig.name || config.name}, ${siteConfig.role || config.role}`}
           onClick={handleNavItemClick}
         >
-          <SiteLogo
-            highlight
-            logoLight={siteConfig.logoLight}
-            logoDark={siteConfig.logoDark}
-          />
-          <span className={styles.brandName}>{siteConfig.name || config.name}</span>
+          <span className={styles.logoMark} aria-hidden>
+            <SiteLogo
+              highlight
+              logoLight={siteConfig.logoLight}
+              logoDark={siteConfig.logoDark}
+            />
+          </span>
+          <span className={styles.brandText}>
+            <span className={styles.brandName}>{siteConfig.name || config.name}</span>
+            <span className={styles.brandTag}>Build · Host · Automate</span>
+          </span>
         </RouterLink>
         <div className={styles.mobileHeaderActions}>
+          <RouterLink
+            unstable_viewTransition
+            prefetch="intent"
+            to="/quote"
+            className={styles.mobileCta}
+            onClick={handleNavItemClick}
+          >
+            Quote
+          </RouterLink>
           <ThemeToggle
             className={`${themeToggleStyles.mobileThemeToggle} ${styles.mobileAction}`}
           />
