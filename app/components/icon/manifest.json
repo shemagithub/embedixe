@@ -66,5 +66,49 @@
   "bluesky": {
     "width": 24,
     "height": 24
+  },
+  "home": {
+    "width": 24,
+    "height": 24
+  },
+  "grid": {
+    "width": 24,
+    "height": 24
+  },
+  "folder": {
+    "width": 24,
+    "height": 24
+  },
+  "star": {
+    "width": 24,
+    "height": 24
+  },
+  "tag": {
+    "width": 24,
+    "height": 24
+  },
+  "mail": {
+    "width": 24,
+    "height": 24
+  },
+  "users": {
+    "width": 24,
+    "height": 24
+  },
+  "document": {
+    "width": 24,
+    "height": 24
+  },
+  "settings": {
+    "width": 24,
+    "height": 24
+  },
+  "eye": {
+    "width": 24,
+    "height": 24
+  },
+  "eye-off": {
+    "width": 24,
+    "height": 24
   }
 }

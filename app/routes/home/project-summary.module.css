@@ -1,6 +1,7 @@
 .summary {
   height: 100vh;
   width: 100%;
+  max-width: 100%;
   max-height: 1080px;
   padding-bottom: var(--spaceL);
   margin: 120px 0;
@@ -8,6 +9,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow-x: clip;
 
   @media (--mediaDesktop) {
     margin: var(--space2XL) 0;
@@ -15,7 +17,9 @@
 
   @media (--mediaTablet) {
     height: auto;
+    max-height: none;
     margin: var(--space3XL) 0;
+    padding-inline: 0;
   }
 
   @media (--mediaMobile) {
@@ -42,6 +46,7 @@
   display: grid;
   grid-template-columns: var(--textColumnWidth) 1fr;
   grid-column-gap: var(--space2XL);
+  min-width: 0;
 
   .summary[data-alternate='true'] & {
     grid-template-columns: 1fr var(--textColumnWidth);
@@ -52,13 +57,17 @@
   }
 
   @media (--mediaTablet) {
-    .summary[data-alternate='true'] & {
-      grid-template-columns: 100%;
-    }
-
-    grid-template-columns: 100%;
-    flex-direction: column-reverse;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: var(--spaceXL);
     height: auto;
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 0;
+
+    .summary[data-alternate='true'] & {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 }
 
@@ -67,6 +76,7 @@
   position: relative;
   grid-column: 1;
   grid-row: 1;
+  min-width: 0;
 
   .summary[data-alternate='true'] & {
     grid-column: 2;
@@ -74,10 +84,11 @@
 
   @media (--mediaTablet) {
     flex: 0 0 auto;
-    max-width: 410px;
+    max-width: 100%;
+    width: 100%;
     grid-row: 2;
     grid-column: 1;
-    justify-self: center;
+    justify-self: stretch;
   }
 }
 
@@ -89,8 +100,11 @@
   justify-content: center;
   height: 100%;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   grid-column: 2;
   grid-row: 1;
+  overflow: hidden;
 
   .summary[data-alternate='true'] & {
     grid-column: 1;
@@ -99,12 +113,16 @@
   @media (--mediaTablet) {
     grid-column: 1;
     grid-row: 1;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
   }
 }
 
 .demo {
   position: relative;
   width: min(680px, 100%);
+  max-width: 100%;
   display: flex;
   justify-content: center;
   z-index: var(--zIndex1);
@@ -211,13 +229,7 @@
     transform: translateY(50%);
 
     @media (--mediaTablet) {
-      width: 80%;
-      right: -10%;
-      bottom: 18%;
-    }
-
-    @media (--mediaMobile) {
-      right: 0;
+      display: none;
     }
   }
 

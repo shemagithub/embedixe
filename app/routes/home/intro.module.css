@@ -334,7 +334,7 @@
 
 .mobileScrollIndicator {
   position: fixed;
-  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(88px + var(--bottomNavOffset, 0px));
   z-index: 2;
   opacity: 0;
   animation-duration: 1.5s;

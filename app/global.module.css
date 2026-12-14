@@ -34,6 +34,17 @@
 @layer base {
   :global(:root) {
     --mobileNavOffset: calc(var(--spaceOuter) * 2 + var(--space2XL));
+    --bottomNavOffset: 0px;
+  }
+
+  @media (--mediaTablet), (--mediaMobileLandscape) {
+    :global(:root) {
+      --bottomNavOffset: calc(64px + env(safe-area-inset-bottom, 0px));
+    }
+
+    :global(body) {
+      padding-bottom: var(--bottomNavOffset);
+    }
   }
 
   :global(html, body) {

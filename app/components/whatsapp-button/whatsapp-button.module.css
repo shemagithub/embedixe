@@ -20,8 +20,15 @@
     box-shadow: 0 6px 20px color-mix(in lab, #25d366 50%, transparent);
   }
 
+  @media (--mediaTablet), (--mediaMobileLandscape) {
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    right: calc(var(--spaceM) + env(safe-area-inset-right, 0px));
+    width: 48px;
+    height: 48px;
+  }
+
   @media (--mediaMobile) {
-    bottom: calc(var(--spaceM) + env(safe-area-inset-bottom, 0px));
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
     right: calc(var(--spaceM) + env(safe-area-inset-right, 0px));
     width: 48px;
     height: 48px;

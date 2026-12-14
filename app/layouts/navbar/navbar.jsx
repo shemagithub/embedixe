@@ -1,33 +1,22 @@
 import { Icon } from '~/components/icon';
 import { SiteLogo } from '~/components/site-logo';
 import { useTheme } from '~/components/theme-provider';
-import { tokens } from '~/components/theme-provider/theme';
-import { Transition } from '~/components/transition';
 import { useScrollToHash } from '~/hooks';
 import { Link as RouterLink, useLocation } from '@remix-run/react';
 import { useEffect, useRef, useState } from 'react';
-import { cssProps, msToNum, numToMs } from '~/utils/style';
-import { NavToggle } from './nav-toggle';
 import { ThemeToggle } from './theme-toggle';
 import themeToggleStyles from './theme-toggle.module.css';
-import { navLinks, getSocialLinks } from './nav-data';
+import { navLinks, bottomNavLinks, getSocialLinks } from './nav-data';
 import config from '~/config.json';
 import styles from './navbar.module.css';
 
 export const Navbar = ({ siteConfig = config }) => {
-  const [current, setCurrent] = useState();
-  const [menuOpen, setMenuOpen] = useState(false);
   const [target, setTarget] = useState();
   const [scrolled, setScrolled] = useState(false);
   const { theme } = useTheme();
   const location = useLocation();
   const headerRef = useRef();
   const scrollToHash = useScrollToHash();
-
-  useEffect(() => {
-    // Prevent ssr mismatch by storing this in state
-    setCurrent(`${location.pathname}${location.hash}`);
-  }, [location]);
 
   useEffect(() => {
     const updateScrolled = () => {
@@ -39,14 +28,11 @@ export const Navbar = ({ siteConfig = config }) => {
     return () => window.removeEventListener('scroll', updateScrolled);
   }, []);
 
-  // Handle smooth scroll nav items
   useEffect(() => {
     if (!target || location.pathname !== '/') return;
-    setCurrent(`${location.pathname}${target}`);
     scrollToHash(target, () => setTarget(null));
   }, [location.pathname, scrollToHash, target]);
 
-  // Handle swapping the theme when intersecting with inverse themed elements
   useEffect(() => {
     const navItems = document.querySelectorAll('[data-navbar-item]');
     const inverseTheme = theme === 'dark' ? 'light' : 'dark';
@@ -100,7 +86,6 @@ export const Navbar = ({ siteConfig = config }) => {
       }
     };
 
-    // Currently only the light theme has dark full-width elements
     if (theme === 'light') {
       navItemMeasurements = Array.from(navItems).map(item => {
         const rect = item.getBoundingClientRect();
@@ -122,18 +107,23 @@ export const Navbar = ({ siteConfig = config }) => {
     };
   }, [theme, location.key]);
 
-  // Check if a nav item should be active
   const getCurrent = (url = '') => {
-    const nonTrailing = current?.endsWith('/') ? current?.slice(0, -1) : current;
+    const path = location.pathname.endsWith('/')
+      ? location.pathname.slice(0, -1) || '/'
+      : location.pathname;
+    const targetPath = url.endsWith('/') ? url.slice(0, -1) || '/' : url;
 
-    if (url === nonTrailing) {
+    if (targetPath === '/') {
+      return path === '/' ? 'page' : '';
+    }
+
+    if (path === targetPath || path.startsWith(`${targetPath}/`)) {
       return 'page';
     }
 
     return '';
   };
 
-  // Store the current hash to scroll to
   const handleNavItemClick = event => {
     const hash = event.currentTarget.href.split('#')[1];
     setTarget(null);
@@ -144,111 +134,73 @@ export const Navbar = ({ siteConfig = config }) => {
     }
   };
 
-  const handleMobileNavClick = event => {
-    handleNavItemClick(event);
-    if (menuOpen) setMenuOpen(false);
-  };
-
-  const handleMenuToggle = event => {
-    event.stopPropagation();
-    setMenuOpen(open => !open);
-  };
-
-  useEffect(() => {
-    if (!menuOpen) {
-      document.body.style.removeProperty('overflow');
-      return undefined;
-    }
-
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.removeProperty('overflow');
-    };
-  }, [menuOpen]);
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [location.pathname, location.hash]);
-
   return (
-    <header
-      className={styles.navbar}
-      ref={headerRef}
-      data-scrolled={scrolled || undefined}
-    >
-      <RouterLink
-        unstable_viewTransition
-        prefetch="intent"
-        to={location.pathname === '/' ? '/#intro' : '/'}
-        data-navbar-item
-        className={styles.logo}
-        aria-label={`${siteConfig.name || config.name}, ${siteConfig.role || config.role}`}
-        onClick={handleMobileNavClick}
+    <>
+      <header
+        className={styles.navbar}
+        ref={headerRef}
+        data-scrolled={scrolled || undefined}
       >
-        <SiteLogo
-          highlight
-          logoLight={siteConfig.logoLight}
-          logoDark={siteConfig.logoDark}
-        />
-        <span className={styles.brandName}>{siteConfig.name || config.name}</span>
-      </RouterLink>
-      <div className={styles.mobileHeaderActions}>
-        <ThemeToggle
-          className={`${themeToggleStyles.mobileThemeToggle} ${styles.mobileAction}`}
-        />
-        <NavToggle
-          className={styles.mobileAction}
-          menuOpen={menuOpen}
-          onClick={handleMenuToggle}
-        />
-      </div>
-      <nav className={styles.nav}>
-        <div className={styles.navList}>
-          {navLinks.map(({ label, pathname }) => (
-            <RouterLink
-              unstable_viewTransition
-              prefetch="intent"
-              to={pathname}
-              key={label}
-              data-navbar-item
-              className={styles.navLink}
-              aria-current={getCurrent(pathname)}
-              onClick={handleNavItemClick}
-            >
-              {label}
-            </RouterLink>
-          ))}
+        <RouterLink
+          unstable_viewTransition
+          prefetch="intent"
+          to={location.pathname === '/' ? '/#intro' : '/'}
+          data-navbar-item
+          className={styles.logo}
+          aria-label={`${siteConfig.name || config.name}, ${siteConfig.role || config.role}`}
+          onClick={handleNavItemClick}
+        >
+          <SiteLogo
+            highlight
+            logoLight={siteConfig.logoLight}
+            logoDark={siteConfig.logoDark}
+          />
+          <span className={styles.brandName}>{siteConfig.name || config.name}</span>
+        </RouterLink>
+        <div className={styles.mobileHeaderActions}>
+          <ThemeToggle
+            className={`${themeToggleStyles.mobileThemeToggle} ${styles.mobileAction}`}
+          />
         </div>
-        <NavbarIcons desktop siteConfig={siteConfig} />
-      </nav>
-      <Transition unmount in={menuOpen} timeout={msToNum(tokens.base.durationL)}>
-        {({ visible, nodeRef }) => (
-          <nav className={styles.mobileNav} data-visible={visible} ref={nodeRef}>
-            {navLinks.map(({ label, pathname }, index) => (
+        <nav className={styles.nav} aria-label="Primary">
+          <div className={styles.navList}>
+            {navLinks.map(({ label, pathname }) => (
               <RouterLink
                 unstable_viewTransition
                 prefetch="intent"
                 to={pathname}
                 key={label}
-                className={styles.mobileNavLink}
-                data-visible={visible}
+                data-navbar-item
+                className={styles.navLink}
                 aria-current={getCurrent(pathname)}
-                onClick={handleMobileNavClick}
-                style={cssProps({
-                  transitionDelay: numToMs(
-                    Number(msToNum(tokens.base.durationS)) + index * 50
-                  ),
-                })}
+                onClick={handleNavItemClick}
               >
                 {label}
               </RouterLink>
             ))}
-            <NavbarIcons siteConfig={siteConfig} />
-          </nav>
-        )}
-      </Transition>
-      <ThemeToggle className={themeToggleStyles.desktopThemeToggle} data-navbar-item />
-    </header>
+          </div>
+          <NavbarIcons desktop siteConfig={siteConfig} />
+        </nav>
+        <ThemeToggle className={themeToggleStyles.desktopThemeToggle} data-navbar-item />
+      </header>
+
+      <nav className={styles.bottomNav} aria-label="Mobile">
+        {bottomNavLinks.map(({ label, pathname, icon }) => (
+          <RouterLink
+            unstable_viewTransition
+            prefetch="intent"
+            to={pathname}
+            key={pathname}
+            className={styles.bottomNavLink}
+            aria-current={getCurrent(pathname)}
+            onClick={handleNavItemClick}
+          >
+            <Icon className={styles.bottomNavIcon} icon={icon} size={22} />
+            <span className={styles.bottomNavLabel}>{label}</span>
+          </RouterLink>
+        ))}
+      </nav>
+    </>
   );
 };
 
@@ -256,20 +208,20 @@ const NavbarIcons = ({ desktop, siteConfig = config }) => {
   const links = getSocialLinks(siteConfig);
 
   return (
-  <div className={styles.navIcons}>
-    {links.map(({ label, url, icon }) => (
-      <a
-        key={label}
-        data-navbar-item={desktop || undefined}
-        className={styles.navIconLink}
-        aria-label={label}
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <Icon className={styles.navIcon} icon={icon} />
-      </a>
-    ))}
-  </div>
+    <div className={styles.navIcons}>
+      {links.map(({ label, url, icon }) => (
+        <a
+          key={label}
+          data-navbar-item={desktop || undefined}
+          className={styles.navIconLink}
+          aria-label={label}
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon className={styles.navIcon} icon={icon} />
+        </a>
+      ))}
+    </div>
   );
 };
