@@ -177,7 +177,17 @@
       display: block;
       font-size: calc((17 / 16) * 1rem);
       letter-spacing: 0.08em;
-      text-shadow: 0 0 18px color-mix(in lab, var(--accent) 28%, transparent);
+      color: var(--accent);
+      background: linear-gradient(
+        120deg,
+        color-mix(in lab, var(--accent) 78%, #fff) 0%,
+        var(--accent) 45%,
+        color-mix(in lab, var(--accent) 70%, #b45309) 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 12px color-mix(in lab, var(--accent) 35%, transparent));
     }
 
     @media (--mediaMobileS) {
