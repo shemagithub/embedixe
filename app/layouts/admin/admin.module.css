@@ -919,8 +919,9 @@ textarea.select {
 .loginCard {
   width: 100%;
   max-width: 420px;
-  display: grid;
-  gap: var(--spaceM);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spaceL);
   background: var(--backgroundLight);
   border: 1px solid var(--background);
   border-radius: var(--borderRadius);
@@ -928,15 +929,28 @@ textarea.select {
 
   @media (--mediaMobile) {
     padding: var(--spaceL);
+    gap: var(--spaceM);
+  }
+
+  /* Keep fields and button clearly separated */
+  :global(button[type='submit']),
+  > button {
+    margin-top: var(--spaceS);
+    align-self: flex-start;
   }
 }
 
 .loginTitle {
-  margin-bottom: var(--spaceXS);
+  margin: 0;
 }
 
 .loginSubtitle {
-  margin-bottom: var(--spaceM);
+  margin: 0 0 var(--spaceXS);
+}
+
+.loginSubmit {
+  margin-top: var(--spaceM);
+  align-self: flex-start;
 }
 
 .logoSection {

@@ -15,8 +15,9 @@
 
   .content {
     position: relative;
-    display: flex;
-    align-items: flex-end;
+    display: block;
+    width: 100%;
+    min-height: 56px;
   }
 
   .input {
@@ -28,11 +29,13 @@
     font-size: var(--inputFontSize);
     line-height: var(--lineHeightBody);
     padding: var(--spaceL) 0 var(--spaceM);
+    min-height: 56px;
     overflow-x: hidden;
     outline: none;
+    box-sizing: border-box;
 
     .container[data-password='true'] & {
-      padding-right: calc(var(--space2XL) + var(--spaceXS));
+      padding-right: 3rem;
     }
 
     &:-internal-autofill-selected {
@@ -102,19 +105,20 @@
   .passwordToggle {
     position: absolute;
     right: 0;
-    bottom: var(--spaceS);
+    top: 50%;
+    transform: translateY(-50%);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: 0;
     background: transparent;
     color: color-mix(in lab, var(--text) 70%, transparent);
     cursor: pointer;
     border-radius: 8px;
-    z-index: 1;
+    z-index: 2;
     transition: color var(--durationS) ease, background-color var(--durationS) ease;
 
     &:hover,
@@ -126,12 +130,6 @@
 
     &[aria-pressed='true'] {
       color: var(--primary);
-    }
-
-    @media (--mediaMobile) {
-      bottom: 2px;
-      width: 44px;
-      height: 44px;
     }
   }
 

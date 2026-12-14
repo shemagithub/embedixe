@@ -129,7 +129,11 @@ export default function AdminLogin() {
           type="email"
           name="email"
           autoComplete="username"
-          {...email}
+          value={email.value}
+          onChange={email.onChange}
+          onBlur={email.onBlur}
+          onInvalid={email.onInvalid}
+          error={email.error}
         />
         <Input
           required
@@ -137,10 +141,14 @@ export default function AdminLogin() {
           type="password"
           name="password"
           autoComplete="current-password"
-          {...password}
+          value={password.value}
+          onChange={password.onChange}
+          onBlur={password.onBlur}
+          onInvalid={password.onInvalid}
+          error={password.error}
         />
         {actionData?.error && <p className={styles.error}>{actionData.error}</p>}
-        <Button type="submit" icon="arrow-right">
+        <Button type="submit" icon="arrow-right" className={styles.loginSubmit}>
           Sign in
         </Button>
       </Form>

@@ -15,6 +15,7 @@ export const Input = ({
   style,
   error,
   onBlur,
+  onInvalid,
   autoComplete,
   required,
   maxLength,
@@ -53,10 +54,9 @@ export const Input = ({
     <div
       className={classes(styles.container, className)}
       data-error={!!error}
-      data-password={isPassword || undefined}
+      data-password={isPassword ? 'true' : undefined}
       data-type={type}
       style={style}
-      {...rest}
     >
       <div className={styles.content}>
         <label
@@ -69,12 +69,14 @@ export const Input = ({
           {label}
         </label>
         <InputElement
+          {...rest}
           className={styles.input}
           id={inputId}
           aria-labelledby={labelId}
           aria-describedby={error ? errorId : undefined}
           onFocus={() => setFocused(true)}
           onBlur={handleBlur}
+          onInvalid={onInvalid}
           value={value}
           onChange={onChange}
           autoComplete={autoComplete}
@@ -87,7 +89,7 @@ export const Input = ({
           step={step}
           data-empty={isDate && !hasValue ? 'true' : undefined}
         />
-        {isPassword && (
+        {isPassword ? (
           <button
             type="button"
             className={styles.passwordToggle}
@@ -98,7 +100,7 @@ export const Input = ({
           >
             <Icon icon={passwordVisible ? 'eye-off' : 'eye'} size={20} />
           </button>
-        )}
+        ) : null}
         <div className={styles.underline} data-focused={focused} />
       </div>
       <Transition unmount in={error} timeout={msToNum(tokens.base.durationM)}>
