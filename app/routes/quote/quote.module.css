@@ -184,9 +184,15 @@
 
 .selectLabel {
   display: block;
+  position: static;
   font-size: var(--fontSizeBodyS);
+  line-height: 1.4;
   color: var(--textLight);
-  margin-bottom: var(--spaceS);
+  margin: 0 0 var(--spaceS);
+  transform: none;
+  pointer-events: auto;
+  max-width: 100%;
+  white-space: normal;
 }
 
 .select {
@@ -222,30 +228,55 @@
 }
 
 .dateInput {
+  display: block;
   width: 100%;
   max-width: 100%;
-  min-height: 48px;
+  min-height: 52px;
   font-family: var(--fontStack);
   font-size: max(16px, var(--fontSizeBodyM));
+  line-height: 1.4;
   color: var(--textBody);
-  color-scheme: light dark;
+  color-scheme: dark;
   background: transparent;
   border: none;
   border-bottom: 1px solid color-mix(in lab, var(--textLight) 30%, transparent);
   border-radius: 0;
-  padding: var(--spaceS) 0;
+  padding: 12px 2.5rem 12px 0;
+  margin: 0;
   outline: none;
   touch-action: manipulation;
+  position: relative;
+  z-index: 0;
 
   &:focus {
     border-bottom-color: var(--primary);
   }
 
+  &::-webkit-datetime-edit {
+    padding: 0;
+    color: var(--textBody);
+  }
+
+  &::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+
   &::-webkit-calendar-picker-indicator {
     cursor: pointer;
-    opacity: 0.75;
-    margin-left: var(--spaceS);
+    opacity: 0.8;
+    position: absolute;
+    right: 0;
+    width: 1.25rem;
+    height: 1.25rem;
   }
+}
+
+/* Keep deadline block clearly separated from neighboring fields */
+.selectWrapper:has(.dateInput) {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-top: var(--spaceXS);
 }
 
 .botkiller {

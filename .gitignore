@@ -18,3 +18,4 @@ storybook-static
 # Rebuild with npm run build:cpanel / build:backend:cpanel
 deploy/*.zip
 deploy/cpanel-frontend/
+.vercel
