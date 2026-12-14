@@ -1,0 +1,20 @@
+node_modules
+
+/.cache
+/build
+.env
+backend/.env
+
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+.wrangler
+.dev.vars
+
+public/draco
+storybook-static
+.DS_Store
+
+# Rebuild with npm run build:cpanel / build:backend:cpanel
+deploy/*.zip
+deploy/cpanel-frontend/

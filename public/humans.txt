@@ -1,0 +1,36 @@
+EMBEDIXE
+Kigali, Rwanda
+
+The humans.txt file explains the team, technology,
+and graphic assets behind this site humanstxt.org.
+
+_______________________________________________________________________________
+
+TEAM | IKIPE
+
+EMBEDIXE
+Web development, mobile apps, SEO, hosting,
+payment & messaging gateways, embedded systems,
+and automation for growing businesses
+
+embedixe@korasmart.com
+https://www.instagram.com/embedixe
+https://vynexsoultions.com
+
+_______________________________________________________________________________
+
+TECHNOLOGY | ITECHNOLOGY
+
+React
+Remix
+Framer Motion
+Node.js
+MySQL
+
+_______________________________________________________________________________
+
+FONTS | IMYANDIKIRE
+
+Gotham
+Black Ops One
+IPA Gothic Regular

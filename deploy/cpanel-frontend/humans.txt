@@ -1,0 +1,35 @@
+Vynex Solutions
+Kigali, Rwanda
+
+The humans.txt file explains the team, technology,
+and graphic assets behind this site humanstxt.org.
+
+_______________________________________________________________________________
+
+TEAM | IKIPE
+
+Vynex Solutions
+Website development, systems design, mobile apps,
+IoT and smart systems for growing businesses
+
+info@vynexsoultions.com
+https://vynexsoultions.com
+
+_______________________________________________________________________________
+
+TECHNOLOGY | ITECHNOLOGY
+
+React
+Remix
+Three.js
+Framer Motion
+Node.js
+MySQL
+
+_______________________________________________________________________________
+
+FONTS | IMYANDIKIRE
+
+Gotham
+Black Ops One
+IPA Gothic Regular

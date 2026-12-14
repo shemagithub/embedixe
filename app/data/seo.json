@@ -1,0 +1,131 @@
+{
+  "defaultKeywords": [
+    "EMBEDIXE",
+    "web development",
+    "website development",
+    "mobile app development",
+    "SEO optimization",
+    "website hosting",
+    "payment gateway integration",
+    "SMS gateway",
+    "email notification gateway",
+    "embedded system design",
+    "automation system design",
+    "IoT systems",
+    "Kigali tech company",
+    "Rwanda software company"
+  ],
+  "pages": {
+    "/": {
+      "path": "/",
+      "title": "Web, Mobile, Hosting, Payments & Embedded Systems",
+      "description": "EMBEDIXE provides web development, mobile apps, SEO, hosting, payment gateway integration, SMS and email notifications, embedded system design, and automation systems in Kigali, Rwanda.",
+      "keywords": [
+        "EMBEDIXE",
+        "web development",
+        "mobile app development",
+        "SEO optimization",
+        "hosting",
+        "payment gateway",
+        "embedded systems",
+        "automation systems"
+      ],
+      "priority": "1.0",
+      "changefreq": "weekly"
+    },
+    "/services": {
+      "path": "/services",
+      "title": "Services — Web, Mobile, Gateways & Automation",
+      "description": "EMBEDIXE services: web development, mobile apps, SEO, hosting, payment gateways, SMS/email notification gateways, embedded system design, and automation system design.",
+      "keywords": [
+        "web development services",
+        "mobile app development",
+        "SEO services",
+        "payment gateway integration",
+        "SMS gateway integration",
+        "embedded system design",
+        "automation system design"
+      ],
+      "priority": "0.9",
+      "changefreq": "monthly"
+    },
+    "/portfolio": {
+      "path": "/portfolio",
+      "title": "Portfolio — Live Client Projects",
+      "description": "Explore EMBEDIXE portfolio: websites and digital products delivered for tourism, fintech, hospitality, NGOs, and more.",
+      "keywords": [
+        "web development portfolio",
+        "website projects",
+        "client websites Rwanda",
+        "EMBEDIXE portfolio"
+      ],
+      "priority": "0.8",
+      "changefreq": "weekly"
+    },
+    "/pricing": {
+      "path": "/pricing",
+      "title": "Pricing — Websites, Apps & Smart Systems",
+      "description": "Clear packages from EMBEDIXE for websites, business platforms, payment/SMS integrations, and embedded or automation systems.",
+      "keywords": [
+        "website development pricing",
+        "mobile app cost",
+        "payment gateway integration pricing",
+        "automation system quote"
+      ],
+      "priority": "0.7",
+      "changefreq": "monthly"
+    },
+    "/about": {
+      "path": "/about",
+      "title": "About EMBEDIXE",
+      "description": "Learn about EMBEDIXE — web development, mobile apps, SEO, hosting, payment and messaging gateways, embedded systems, and automation in Rwanda.",
+      "keywords": [
+        "about EMBEDIXE",
+        "tech company Kigali",
+        "web development agency Rwanda",
+        "embedded systems company"
+      ],
+      "priority": "0.7",
+      "changefreq": "monthly"
+    },
+    "/articles": {
+      "path": "/articles",
+      "title": "Blog — Product, Integrations & Systems",
+      "description": "Articles from EMBEDIXE on web apps, payments, notifications, embedded systems, and shipping reliable digital products.",
+      "keywords": [
+        "web development blog",
+        "payment integration tips",
+        "embedded systems insights",
+        "automation design"
+      ],
+      "priority": "0.8",
+      "changefreq": "weekly"
+    },
+    "/contact": {
+      "path": "/contact",
+      "title": "Contact EMBEDIXE",
+      "description": "Contact EMBEDIXE for web development, mobile apps, SEO, hosting, payment gateways, SMS/email notifications, or embedded and automation projects.",
+      "keywords": [
+        "contact EMBEDIXE",
+        "hire web developer Rwanda",
+        "payment gateway developer",
+        "embedded systems consultant Kigali"
+      ],
+      "priority": "0.8",
+      "changefreq": "monthly"
+    },
+    "/quote": {
+      "path": "/quote",
+      "title": "Request a Quote — EMBEDIXE",
+      "description": "Request a custom quote from EMBEDIXE for websites, mobile apps, hosting, payment gateways, SMS/email notifications, embedded systems, or automation.",
+      "keywords": [
+        "website development quote",
+        "mobile app quote",
+        "payment gateway integration quote",
+        "automation system quote"
+      ],
+      "priority": "0.7",
+      "changefreq": "monthly"
+    }
+  }
+}
