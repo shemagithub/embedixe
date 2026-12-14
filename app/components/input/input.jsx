@@ -51,6 +51,10 @@ export const Input = ({
     }
   };
 
+  const handleChange = event => {
+    onChange?.(event);
+  };
+
   return (
     <div
       className={classes(styles.container, className)}
@@ -58,13 +62,14 @@ export const Input = ({
       data-password={isPassword ? 'true' : undefined}
       data-type={type}
       data-status={dataStatus}
+      data-raised={labelRaised ? 'true' : undefined}
       style={style}
     >
       <div className={styles.content}>
         <label
           className={styles.label}
-          data-focused={focused}
-          data-filled={labelRaised}
+          data-focused={focused ? 'true' : undefined}
+          data-filled={hasValue || isDate ? 'true' : undefined}
           id={labelId}
           htmlFor={inputId}
         >
@@ -79,8 +84,8 @@ export const Input = ({
           onFocus={() => setFocused(true)}
           onBlur={handleBlur}
           onInvalid={onInvalid}
-          value={value}
-          onChange={onChange}
+          value={value ?? ''}
+          onChange={handleChange}
           autoComplete={autoComplete}
           required={required}
           maxLength={maxLength}
@@ -89,6 +94,7 @@ export const Input = ({
           min={min}
           max={max}
           step={step}
+          placeholder=" "
           data-empty={isDate && !hasValue ? 'true' : undefined}
         />
         {isPassword ? (
@@ -103,7 +109,7 @@ export const Input = ({
             <Icon icon={passwordVisible ? 'eye-off' : 'eye'} size={20} />
           </button>
         ) : null}
-        <div className={styles.underline} data-focused={focused} />
+        <div className={styles.underline} data-focused={focused ? 'true' : undefined} />
       </div>
       <Transition unmount in={error} timeout={msToNum(tokens.base.durationM)}>
         {({ visible, nodeRef }) => (

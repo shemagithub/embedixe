@@ -24,7 +24,9 @@ export const TextArea = ({
   }, []);
 
   const handleChange = event => {
-    onChange(event);
+    onChange?.(event);
+
+    if (!textareaDimensions) return;
 
     const { lineHeight, paddingHeight } = textareaDimensions;
     const previousRows = event.target.rows;
@@ -48,11 +50,11 @@ export const TextArea = ({
     <textarea
       className={classes(styles.textarea, className)}
       ref={textareaRef}
-      onChange={handleChange}
       style={cssProps({ resize })}
       rows={rows}
-      value={value}
       {...rest}
+      value={value ?? ''}
+      onChange={handleChange}
     />
   );
 };
