@@ -25,6 +25,7 @@ export const Input = ({
   min,
   max,
   step,
+  'data-status': dataStatus,
   ...rest
 }) => {
   const [focused, setFocused] = useState(false);
@@ -56,6 +57,7 @@ export const Input = ({
       data-error={!!error}
       data-password={isPassword ? 'true' : undefined}
       data-type={type}
+      data-status={dataStatus}
       style={style}
     >
       <div className={styles.content}>
